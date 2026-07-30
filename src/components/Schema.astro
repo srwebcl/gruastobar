@@ -1,0 +1,41 @@
+---
+import { business } from "../data/business";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TowTruckService",
+  "name": business.name,
+  "image": `${business.siteUrl}/og-image.jpg`,
+  "url": business.siteUrl,
+  "telephone": business.phoneTel,
+  "email": business.email,
+  "priceRange": "$$",
+  "areaServed": business.cities.map((c) => ({
+    "@type": "City",
+    "name": c,
+  })),
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "La Serena",
+    "addressRegion": business.region,
+    "addressCountry": "CL",
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday",
+    ],
+    "opens": "00:00",
+    "closes": "23:59",
+  },
+  "sameAs": [business.social.facebook, business.social.instagram],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

@@ -1,0 +1,240 @@
+---
+import { business, trustPoints } from "../data/business";
+import { getImage } from "astro:assets";
+
+// Import the 5 new WhatsApp images
+import img1 from "../assets/images/hero-slider-1.jpeg";
+import img2 from "../assets/images/hero-slider-2.jpeg";
+import img3 from "../assets/images/hero-slider-3.jpeg";
+import img4 from "../assets/images/hero-slider-4.jpeg";
+import img5 from "../assets/images/hero-slider-5.jpeg";
+
+// Optimize them to WebP automatically using Astro
+const bg1 = await getImage({ src: img1, format: 'webp', width: 1920 });
+const bg2 = await getImage({ src: img2, format: 'webp', width: 1920 });
+const bg3 = await getImage({ src: img3, format: 'webp', width: 1920 });
+const bg4 = await getImage({ src: img4, format: 'webp', width: 1920 });
+const bg5 = await getImage({ src: img5, format: 'webp', width: 1920 });
+
+const slides = [bg1.src, bg2.src, bg3.src, bg4.src, bg5.src];
+---
+
+<section id="inicio" class="hero">
+  {/* Ken Burns Slider Backgrounds */}
+  <div class="hero-slider-container" aria-hidden="true">
+    {slides.map((src, index) => (
+      <div 
+        class="hero-slide" 
+        style={`background-image: url('${src}'); animation-delay: ${index * 6}s;`}
+      ></div>
+    ))}
+    <div class="hero-bg-overlay"></div>
+  </div>
+  
+  <div class="container hero-inner">
+    <div class="hero-content">
+      {business.social.google && (
+        <a href={business.social.google} target="_blank" rel="noopener noreferrer" class="google-badge" title="Ver reseñas en Google">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          Excelente 
+          <span class="google-stars">★★★★★</span>
+        </a>
+      )}
+
+      <h1 class="hero-title">
+        Grúas de Rescate 24/7 en<br />
+        <span class="hero-title-accent">La Serena y Coquimbo</span>
+      </h1>
+
+      <p class="hero-sub">
+        Llegamos rápido donde estés. Asistencia inmediata, traslado seguro y rescate vehicular.
+      </p>
+
+      <ul class="hero-trust">
+        {trustPoints.map((point) => (
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" stroke="var(--beacon-500)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {point}
+          </li>
+        ))}
+      </ul>
+
+      <div class="hero-ctas">
+        <a href={`tel:${business.phoneTel}`} class="btn btn-call btn-block" data-cta="call">
+          Llamar {business.phoneDisplay}
+        </a>
+        <a
+          href={`https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(business.whatsappMessage)}`}
+          class="btn btn-whatsapp btn-block"
+          data-cta="whatsapp"
+          target="_blank"
+          rel="noopener"
+        >
+          Enviar WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: 64px 80px;
+    background-color: var(--text-main);
+    overflow: hidden; /* Important for Ken Burns */
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+  }
+
+  @media (min-width: 861px) {
+    .hero {
+      padding-block: 100px 120px;
+      min-height: 85vh;
+    }
+  }
+
+  /* --- SLIDER KEN BURNS --- */
+  .hero-slider-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    /* Total duration = num_images * delay = 5 * 6s = 30s */
+    animation: kenburns 30s infinite linear;
+    will-change: transform, opacity;
+  }
+
+  @keyframes kenburns {
+    0% {
+      opacity: 0;
+      transform: scale(1.0);
+    }
+    4% {
+      opacity: 1;
+    }
+    20% {
+      opacity: 1;
+    }
+    24% {
+      opacity: 0;
+      transform: scale(1.15);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.15);
+    }
+  }
+
+  .hero-bg-overlay {
+    position: absolute;
+    inset: 0;
+    /* Solid gradient overlay for high contrast readability */
+    background: linear-gradient(135deg, rgba(14, 16, 19, 0.95) 0%, rgba(14, 16, 19, 0.65) 100%);
+    z-index: 1;
+  }
+
+  /* --- CONTENT --- */
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-content {
+    max-width: 760px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .google-badge {
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 8vw, 4.2rem);
+    color: #ffffff;
+    line-height: 1.05;
+  }
+
+  .hero-title-accent {
+    color: var(--beacon-500);
+  }
+
+  .hero-sub {
+    margin-top: 24px;
+    max-width: 52ch;
+    font-size: 20px;
+    color: #cbd5e1;
+    margin-inline: auto;
+  }
+
+  .hero-trust {
+    list-style: none;
+    padding: 0;
+    margin: 32px auto 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px 24px;
+    font-size: 16px;
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  @media (min-width: 640px) {
+    .hero-trust {
+      grid-template-columns: auto auto;
+      justify-content: center;
+    }
+  }
+
+  .hero-trust li {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .hero-ctas {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  @media (min-width: 640px) {
+    .hero-ctas {
+      flex-direction: row;
+      max-width: 600px;
+      justify-content: center;
+    }
+    .hero-ctas .btn {
+      flex: 1;
+    }
+  }
+</style>

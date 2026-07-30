@@ -1,0 +1,166 @@
+---
+import { business } from "../data/business";
+import { Image } from 'astro:assets';
+import logoImg from '../assets/images/logo-gruas.webp';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <Image src={logoImg} alt="Grúas Tobar" class="footer-logo-img" />
+        <p class="footer-line">{business.tagline} · {business.cities.join(" y ")}</p>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contacto Directo</h4>
+        <p class="footer-phone">{business.phoneDisplay}</p>
+        <p>{business.email}</p>
+      </div>
+
+      <div class="footer-social-block">
+        <h4>Síguenos</h4>
+        <div class="footer-social">
+          {business.social.google && (
+            <a href={business.social.google} target="_blank" rel="noopener" aria-label="Google">
+              Google Reseñas
+            </a>
+          )}
+          <a href={business.social.facebook} target="_blank" rel="noopener" aria-label="Facebook">
+            Facebook
+          </a>
+          <a href={business.social.instagram} target="_blank" rel="noopener" aria-label="Instagram">
+            Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© {year} {business.name}. Todos los derechos reservados.</p>
+      <p class="footer-copy footer-credit">
+        Desarrollado con ⚡️ por <a href="https://www.srweb.cl" target="_blank" rel="noopener noreferrer">SRweb</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: #f8fafc; /* Light premium background */
+    color: #334155;
+  }
+
+  .footer-inner {
+    padding-block: 80px 40px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin-bottom: 64px;
+  }
+
+  @media (min-width: 640px) {
+    .footer-top {
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 32px;
+    }
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .footer-logo-img {
+    height: auto;
+    width: 100%;
+    max-width: 160px;
+    object-fit: contain;
+    /* Removed glow since background is now light */
+  }
+
+  .footer-line {
+    color: #64748b;
+    font-size: 16px;
+    max-width: 32ch;
+  }
+
+  .footer-contact h4,
+  .footer-social-block h4 {
+    font-size: 18px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #0f172a;
+    letter-spacing: 0.02em;
+  }
+
+  .footer-contact p {
+    color: #475569;
+    margin-bottom: 8px;
+  }
+
+  .footer-phone {
+    font-size: 24px;
+    font-weight: 800;
+    color: #3b82f6 !important; /* Premium Blue */
+  }
+
+  .footer-social {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 16px;
+  }
+
+  .footer-social a {
+    color: #475569;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+  }
+
+  .footer-social a:hover {
+    color: #3b82f6; /* Premium Blue */
+    transform: translateX(4px);
+  }
+
+  .footer-bottom {
+    padding-top: 40px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  @media (min-width: 640px) {
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  .footer-copy {
+    color: #64748b;
+    font-size: 14px;
+  }
+  
+  .footer-credit a {
+    color: #0f172a;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  
+  .footer-credit a:hover {
+    color: #3b82f6;
+  }
+</style>

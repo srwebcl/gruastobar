@@ -1,0 +1,88 @@
+---
+---
+<div class="marquee-container">
+  <div class="marquee-content">
+    <!-- First group of text -->
+    <span class="marquee-item">📍 Desde Coquimbo, La Serena</span>
+    <span class="marquee-separator">•</span>
+    <span class="marquee-item">🆘 24 Horas</span>
+    <span class="marquee-separator">•</span>
+    <span class="marquee-item">💳 Aceptamos Débito y Crédito</span>
+    <span class="marquee-separator">•</span>
+    <span class="marquee-item">🚜 Grúa Hidráulica</span>
+    <span class="marquee-separator">•</span>
+    <span class="marquee-item">📲 Contáctenos ⬇️</span>
+    <span class="marquee-separator">•</span>
+    <!-- Duplicated for seamless loop -->
+    <span class="marquee-item">📍 Desde Coquimbo, La Serena</span>
+    <span class="marquee-separator">•</span>
+    <span class="marquee-item">🆘 24 Horas</span>
+    <span class="marquee-separator">•</span>
+    <span class="marquee-item">💳 Aceptamos Débito y Crédito</span>
+    <span class="marquee-separator">•</span>
+    <span class="marquee-item">🚜 Grúa Hidráulica</span>
+    <span class="marquee-separator">•</span>
+    <span class="marquee-item">📲 Contáctenos ⬇️</span>
+    <span class="marquee-separator">•</span>
+  </div>
+</div>
+
+<style>
+  .marquee-container {
+    width: 100%;
+    overflow: hidden;
+    background: var(--emergency-500);
+    color: #ffffff;
+    padding-block: 14px;
+    white-space: nowrap;
+    display: flex;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 20;
+  }
+
+  .marquee-content {
+    display: flex;
+    align-items: center;
+    /* CSS animation for infinite scrolling */
+    animation: marquee 25s linear infinite;
+  }
+
+  /* Pause animation on hover for accessibility */
+  .marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+  }
+
+  .marquee-item {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding-inline: 20px;
+  }
+
+  .marquee-separator {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 20px;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (min-width: 861px) {
+    .marquee-item {
+      font-size: 20px;
+      padding-inline: 32px;
+    }
+    .marquee-content {
+      animation-duration: 35s; /* Slower on desktop */
+    }
+  }
+</style>

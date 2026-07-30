@@ -1,0 +1,312 @@
+/* =============================================================================
+   GRÚAS TOBAR — Funcional / Alta Conversión
+   ============================================================================= */
+
+:root {
+  /* Color - Light Theme */
+  --bg-body: #F4F6F8;
+  --bg-surface: #FFFFFF;
+  --text-main: #1C2025;
+  --text-muted: #5C6570;
+  
+  --border-light: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --beacon-500: #FFB020;
+  --beacon-400: #FFC352;
+  --beacon-600: #E69500;
+  
+  --emergency-500: #1D4ED8; /* Changed to Trust Blue */
+  --emergency-600: #1E3A8A;
+  --safe-green-500: #16A34A;
+
+  /* Type */
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Layout */
+  --max-w: 1180px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --sticky-cta-h: 64px;
+
+  /* Shadows Premium */
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+  --shadow-md: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.01);
+  --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.05), 0 10px 10px -5px rgba(0,0,0,0.02);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg-body);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: var(--sticky-cta-h);
+  overflow-x: hidden;
+}
+
+@media (min-width: 861px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.2px;
+  margin: 0;
+  text-wrap: balance;
+  color: var(--text-main);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+}
+
+.container {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 32px;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emergency-500);
+}
+
+/* Visually-hidden but accessible */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  background: var(--beacon-500);
+  color: #000;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  z-index: 100;
+  transition: top 0.15s var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--emergency-500);
+  outline-offset: 2px;
+}
+
+/* -----------------------------------------------------------------------
+   Botones Funcionales Sólidos
+   ----------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 16px 28px;
+  border-radius: var(--radius-lg);
+  border: none;
+  cursor: pointer;
+  white-space: normal;
+  text-align: center;
+  max-width: 100%;
+  transition: transform 0.1s var(--ease-out), background-color 0.2s;
+}
+
+@media (min-width: 400px) {
+  .btn {
+    white-space: nowrap;
+    padding: 16px 28px;
+  }
+}
+
+.btn:active {
+  transform: translateY(2px);
+}
+
+.btn-call {
+  background: var(--emergency-500);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--emergency-600);
+}
+
+.btn-call:hover, .btn-call:focus {
+  background: #2563EB;
+}
+
+.btn-call:active {
+  box-shadow: 0 0 0 var(--emergency-600);
+}
+
+.btn-whatsapp {
+  background: var(--safe-green-500);
+  color: #ffffff;
+  box-shadow: 0 4px 0 #1b8046;
+}
+
+.btn-whatsapp:hover, .btn-whatsapp:focus {
+  background: #2db363;
+}
+
+.btn-whatsapp:active {
+  box-shadow: 0 0 0 #1b8046;
+}
+
+.btn-ghost {
+  background: #ffffff;
+  color: var(--text-main);
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 4px 0 var(--border-strong);
+}
+
+.btn-ghost:hover {
+  background: #f8fafc;
+}
+
+.btn-ghost:active {
+  box-shadow: 0 0 0 var(--border-strong);
+}
+
+.btn-primary {
+  background: var(--beacon-500);
+  color: #000000;
+  box-shadow: 0 4px 0 var(--beacon-600);
+}
+.btn-primary:hover {
+  background: var(--beacon-400);
+}
+.btn-primary:active {
+  box-shadow: 0 0 0 var(--beacon-600);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* -----------------------------------------------------------------------
+   Google Badge - Clarificado
+   ----------------------------------------------------------------------- */
+
+.google-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: var(--text-main);
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 1px solid var(--border-light);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s var(--ease-out);
+}
+.google-badge:hover {
+  background: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.google-badge svg {
+  width: 18px;
+  height: 18px;
+}
+.google-stars {
+  color: #FBBC04;
+  letter-spacing: 2px;
+}
+
+/* -----------------------------------------------------------------------
+   Divisor Señalético Modernizado
+   ----------------------------------------------------------------------- */
+
+
+.section {
+  padding-block: 64px;
+}
+
+@media (min-width: 861px) {
+  .section {
+    padding-block: 96px;
+  }
+}

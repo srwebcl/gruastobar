@@ -1,0 +1,174 @@
+---
+import { Image } from "astro:assets";
+
+// Import images
+import img1 from "../assets/images/gruas-tobar-emergencia-24-horas.jpeg";
+import img2 from "../assets/images/asistencia-ruta-5-norte.jpeg";
+import img3 from "../assets/images/rescate-vehicular-la-serena.jpeg";
+import img4 from "../assets/images/traslado-vehiculos-region-coquimbo.jpeg";
+import img5 from "../assets/images/grua-cama-coquimbo.jpeg";
+
+const galleryItems = [
+  { img: img1, title: "Emergencias 24/7" },
+  { img: img2, title: "Asistencia en Ruta" },
+  { img: img3, title: "Rescate Vehicular" },
+  { img: img4, title: "Traslado Seguro" },
+  { img: img5, title: "Grúa Cama Especializada" },
+];
+---
+
+<section id="galeria" class="section gallery">
+  <div class="container gallery-header-container">
+    <div class="gallery-header">
+      <h2 class="gallery-title">Nuestra Flota en Acción</h2>
+      <p class="gallery-desc">Equipamiento de primer nivel para garantizar la seguridad de tu vehículo.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="bento-gallery">
+      {galleryItems.map((item, index) => (
+        <article class="bento-item">
+          <Image 
+            src={item.img} 
+            alt={item.title} 
+            width={index === 0 ? 1200 : 600}
+            class="bento-img" 
+          />
+          <div class="bento-overlay">
+            <h3 class="bento-caption">{item.title}</h3>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery {
+    background: #0f172a; 
+    color: #ffffff;
+    padding-block: 80px 120px;
+  }
+
+  .gallery-header-container {
+    margin-bottom: 48px;
+    text-align: center;
+  }
+
+  .gallery-title {
+    color: #ffffff;
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+  }
+
+  .gallery-desc {
+    color: #94a3b8;
+    margin-top: 12px;
+    font-size: 19px;
+  }
+
+  /* 
+   * BENTO BOX GRID 
+   */
+  .bento-gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Tablet */
+  @media (min-width: 640px) {
+    .bento-gallery {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 240px;
+    }
+    
+    .bento-item:nth-child(3) {
+      grid-column: span 2;
+    }
+  }
+
+  /* Desktop Premium Asymmetric Grid */
+  @media (min-width: 900px) {
+    .bento-gallery {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 280px);
+      gap: 20px;
+    }
+    
+    /* Feature the first image prominently */
+    .bento-item:nth-child(1) {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    
+    /* Reset tablet span */
+    .bento-item:nth-child(3) {
+      grid-column: span 1;
+    }
+  }
+
+  .bento-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #1e293b;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    /* For mobile where row height isn't fixed */
+    min-height: 240px;
+  }
+
+  .bento-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .bento-item:hover .bento-img {
+    transform: scale(1.06);
+  }
+
+  .bento-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top, 
+      rgba(15, 23, 42, 0.95) 0%, 
+      rgba(15, 23, 42, 0.3) 40%, 
+      transparent 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    pointer-events: none;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+  }
+
+  .bento-item:hover .bento-overlay {
+    opacity: 1;
+  }
+
+  .bento-caption {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    transform: translateY(4px);
+    transition: transform 0.3s ease;
+  }
+
+  .bento-item:hover .bento-caption {
+    transform: translateY(0);
+  }
+
+  @media (min-width: 900px) {
+    /* Make the featured item caption larger */
+    .bento-item:nth-child(1) .bento-caption {
+      font-size: 26px;
+    }
+  }
+</style>

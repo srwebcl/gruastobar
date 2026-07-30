@@ -1,0 +1,363 @@
+---
+const reviews = [
+  {
+    name: "Catalina Lopez",
+    time: "Hace un año",
+    text: "Excelente Servicio, muy confiables y responsables. Siempre muy profesional a la hora de contratar. Recomendado 100%",
+  },
+  {
+    name: "Fernanda",
+    time: "Hace un año",
+    text: "Grúas Tobar siempre nos salvan en los momentos difíciles. Con su buena disposición y excelente trato los hacen nuestro servicio de confianza. ¡Muy recomendados! ... gracias gracias gracias grúas tobar 💫💪",
+  },
+  {
+    name: "Alan Pierce",
+    time: "Hace un año",
+    text: "Me sacaron de apuro cuando nadie más respondió, 10/10 💪🏻 Gracias!!",
+  },
+  {
+    name: "Lucas Moreno",
+    time: "Hace un año",
+    text: "Rápido y oportuno. Excelente trato y mejor disposición!!! Total y completamente recomendado!!!",
+  },
+  {
+    name: "Daniel Cortes",
+    time: "Hace un año",
+    text: "Muy buena atención, rapidez y seguridad. El conductor de la grua muy amable y cuidadoso. Excelente servicio.",
+  },
+  {
+    name: "elizabeth e",
+    time: "Hace un año",
+    text: "Excelente servicio. Muy rápido y eficiente. Recomendado totalmente.",
+  },
+  {
+    name: "Felipe Contador",
+    time: "Hace 11 meses",
+    text: "Excelente servicio muy profesional rápido, eficiente y precio acorde a el mercado",
+  },
+  {
+    name: "Francisco Alarcon",
+    time: "Hace un año",
+    text: "Incomensurablemente gran servicio, gracias Grúas tobar siempre atento a la ayuda automotriz...",
+  },
+  {
+    name: "Alan Rojas",
+    time: "Hace un año",
+    text: "Excelente servicio, muy amables y con gran disposición, lo recomiendo completamente.",
+  },
+  {
+    name: "Manuel Perez",
+    time: "Hace un año",
+    text: "Excelente servicio, tiene buena disposición con precios muy buenos.",
+  }
+];
+
+function getInitial(name: string) {
+  return name.charAt(0).toUpperCase();
+}
+
+// Generate pastel colors based on string to simulate Google avatar colors
+function getAvatarColor(name: string) {
+  const colors = ["#e91e63", "#9c27b0", "#673ab7", "#3f51b5", "#2196f3", "#009688", "#4caf50", "#ff9800", "#795548", "#607d8b"];
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return colors[Math.abs(hash) % colors.length];
+}
+---
+
+<section class="section reviews">
+  <div class="container">
+    <div class="reviews-header">
+      <div class="reviews-header-content">
+        <div class="google-logo-wrapper">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="reviews-title">Nuestros clientes lo confirman</h2>
+          <div class="reviews-stats">
+            <span class="rating">5.0</span>
+            <span class="stars">★★★★★</span>
+            <span class="count">Basado en opiniones reales</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="reviews-nav">
+        <button class="review-btn" id="btn-prev" aria-label="Anterior">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="review-btn" id="btn-next" aria-label="Siguiente">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-scroll-container" id="reviews-container">
+    <div class="reviews-track">
+      {reviews.map((review) => (
+        <article class="review-card">
+          <div class="review-author">
+            <div class="avatar" style={`background-color: ${getAvatarColor(review.name)}`}>
+              {getInitial(review.name)}
+            </div>
+            <div class="author-info">
+              <h3>{review.name}</h3>
+              <p>{review.time}</p>
+            </div>
+            <div class="google-icon-small">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">{review.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews {
+    background: #f8fafc;
+    overflow: hidden;
+  }
+
+  .reviews-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 48px;
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .reviews-header {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+    .reviews-header-content {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+  }
+
+  .google-logo-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 64px;
+    height: 64px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    flex-shrink: 0;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 768px) {
+    .google-logo-wrapper {
+      margin: 0;
+    }
+  }
+
+  .reviews-title {
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    color: var(--text-main);
+  }
+
+  .reviews-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  @media (min-width: 768px) {
+    .reviews-stats {
+      justify-content: flex-start;
+    }
+  }
+
+  .rating {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .stars {
+    font-size: 20px;
+    color: #FBBC04;
+    letter-spacing: 2px;
+  }
+
+  .count {
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  .reviews-nav {
+    display: flex;
+    gap: 16px;
+  }
+
+  .review-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--border-light);
+    background: #ffffff;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+  }
+
+  .review-btn:hover {
+    background: var(--bg-body);
+    border-color: var(--border-strong);
+    transform: scale(1.05);
+  }
+
+  .review-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* HORIZONTAL SCROLL CAROUSEL */
+  .reviews-scroll-container {
+    width: 100%;
+    padding-inline: max(20px, calc((100vw - var(--max-w)) / 2 + 20px));
+    padding-bottom: 32px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .reviews-scroll-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .reviews-track {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    padding-right: 40px;
+  }
+
+  .review-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    padding: 32px;
+    width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-light);
+  }
+
+  @media (min-width: 768px) {
+    .review-card {
+      width: 380px;
+    }
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .author-info {
+    flex: 1;
+  }
+
+  .author-info h3 {
+    font-size: 16px;
+    color: var(--text-main);
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .author-info p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .google-icon-small {
+    flex-shrink: 0;
+  }
+
+  .review-stars {
+    color: #FBBC04;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .review-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-main);
+    flex: 1;
+  }
+</style>
+
+<script>
+  // Simple JS to handle manual arrow scrolling
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById('reviews-container');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    if (!container || !btnPrev || !btnNext) return;
+
+    // Scroll amount is roughly one card width + gap
+    const scrollAmount = 344; // 320px + 24px
+
+    btnPrev.addEventListener('click', () => {
+      container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    });
+
+    btnNext.addEventListener('click', () => {
+      container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    });
+  });
+</script>

@@ -1,0 +1,70 @@
+---
+import Schema from "../components/Schema.astro";
+import Analytics from "../components/Analytics.astro";
+import FloatingActions from "../components/FloatingActions.astro";
+import "../styles/global.css";
+import { business } from "../data/business";
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  formConversion?: boolean;
+}
+
+const {
+  title,
+  description = business.description,
+  noindex = false,
+  formConversion = false,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#14171b" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={new URL(business.ogImage, business.siteUrl)} />
+    <meta property="og:locale" content="es_CL" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Geo (negocio local) -->
+    <meta name="geo.region" content="CL-CO" />
+    <meta name="geo.placename" content="La Serena, Coquimbo" />
+
+    <!-- Fuentes: una sola solicitud, preconnect + swap, solo los pesos usados -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap"
+    />
+
+    <Schema />
+    <Analytics firePageConversion={formConversion ? "form" : undefined} />
+  </head>
+  <body>
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <slot />
+    <FloatingActions />
+  </body>
+</html>
