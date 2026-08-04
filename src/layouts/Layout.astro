@@ -9,14 +9,12 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
-  formConversion?: boolean;
 }
 
 const {
   title,
   description = business.description,
   noindex = false,
-  formConversion = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -60,7 +58,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     />
 
     <Schema />
-    <Analytics firePageConversion={formConversion ? "form" : undefined} />
+    <Analytics />
   </head>
   <body>
     <a href="#contenido" class="skip-link">Saltar al contenido</a>

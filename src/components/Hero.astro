@@ -9,25 +9,32 @@ import img3 from "../assets/images/hero-slider-3.jpeg";
 import img4 from "../assets/images/hero-slider-4.jpeg";
 import img5 from "../assets/images/hero-slider-5.jpeg";
 
-// Optimize them to WebP automatically using Astro
-const bg1 = await getImage({ src: img1, format: 'webp', width: 1920 });
-const bg2 = await getImage({ src: img2, format: 'webp', width: 1920 });
-const bg3 = await getImage({ src: img3, format: 'webp', width: 1920 });
-const bg4 = await getImage({ src: img4, format: 'webp', width: 1920 });
-const bg5 = await getImage({ src: img5, format: 'webp', width: 1920 });
+// Optimize them to WebP automatically using Astro.
+// width/quality reduced on purpose: these backgrounds sit under a heavy dark
+// gradient overlay (.hero-bg-overlay), so the extra detail from 1920px/default
+// quality is invisible but was costing ~900KB on first load.
+const bg1 = await getImage({ src: img1, format: 'webp', width: 1600, quality: 70 });
+const bg2 = await getImage({ src: img2, format: 'webp', width: 1600, quality: 70 });
+const bg3 = await getImage({ src: img3, format: 'webp', width: 1600, quality: 70 });
+const bg4 = await getImage({ src: img4, format: 'webp', width: 1600, quality: 70 });
+const bg5 = await getImage({ src: img5, format: 'webp', width: 1600, quality: 70 });
 
 const slides = [bg1.src, bg2.src, bg3.src, bg4.src, bg5.src];
 ---
 
 <section id="inicio" class="hero">
-  {/* Ken Burns Slider Backgrounds */}
+  {/* Ken Burns Slider Backgrounds. Only the first slide loads eagerly (it's
+      what paints on arrival); slides 2-5 are attached via data-bg and loaded
+      by the script below once the page is idle, so they never compete with
+      the LCP image for bandwidth. */}
   <div class="hero-slider-container" aria-hidden="true">
-    {slides.map((src, index) => (
-      <div 
-        class="hero-slide" 
-        style={`background-image: url('${src}'); animation-delay: ${index * 6}s;`}
-      ></div>
-    ))}
+    {slides.map((src, index) =>
+      index === 0 ? (
+        <div class="hero-slide" style={`background-image: url('${src}'); animation-delay: 0s;`}></div>
+      ) : (
+        <div class="hero-slide" data-bg={src} style={`animation-delay: ${index * 6}s;`}></div>
+      )
+    )}
     <div class="hero-bg-overlay"></div>
   </div>
   
@@ -83,6 +90,25 @@ const slides = [bg1.src, bg2.src, bg3.src, bg4.src, bg5.src];
     </div>
   </div>
 </section>
+
+<script>
+  // Attaches the remaining slider backgrounds once the browser is idle, so
+  // they never compete with the LCP image or the call/WhatsApp buttons for
+  // bandwidth on the first paint.
+  function loadDeferredSlides() {
+    document.querySelectorAll<HTMLElement>(".hero-slide[data-bg]").forEach((el) => {
+      const url = el.dataset.bg;
+      if (url) el.style.backgroundImage = `url('${url}')`;
+      el.removeAttribute("data-bg");
+    });
+  }
+
+  if (typeof requestIdleCallback === "function") {
+    requestIdleCallback(loadDeferredSlides, { timeout: 2000 });
+  } else {
+    window.addEventListener("load", loadDeferredSlides);
+  }
+</script>
 
 <style>
   .hero {

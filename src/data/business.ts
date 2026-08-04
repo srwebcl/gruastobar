@@ -16,6 +16,9 @@ export const business = {
   whatsappNumber: "56957980852",
   whatsappMessage:
     "Hola, necesito una grúa urgente. Mi ubicación es: ",
+  get whatsappLink() {
+    return `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(this.whatsappMessage)}`;
+  },
   email: "gruastobar@gmail.com",
 
   // Cobertura

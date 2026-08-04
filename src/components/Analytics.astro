@@ -1,22 +1,15 @@
 ---
 // -----------------------------------------------------------------------------
 // Analítica de conversión — GA4 + Google Ads
-// Se activa solo si las variables de entorno están configuradas (ver .env.example).
+// Se activa solo si las variables de entorno están configuradas.
 // Carga async y no bloquea el render; si no hay IDs, no se inyecta ningún script.
 // -----------------------------------------------------------------------------
 const GA_ID = import.meta.env.PUBLIC_GA_ID;
 const ADS_ID = import.meta.env.PUBLIC_GOOGLE_ADS_ID;
 const LABEL_CALL = import.meta.env.PUBLIC_GOOGLE_ADS_LABEL_CALL;
 const LABEL_WHATSAPP = import.meta.env.PUBLIC_GOOGLE_ADS_LABEL_WHATSAPP;
-const LABEL_FORM = import.meta.env.PUBLIC_GOOGLE_ADS_LABEL_FORM;
 
 const tagId = ADS_ID || GA_ID; // gtag.js loader necesita un ID base
-
-interface Props {
-  /** Si se pasa "form", dispara la conversión de formulario al cargar la página (usar solo en /gracias). */
-  firePageConversion?: "form";
-}
-const { firePageConversion } = Astro.props as Props;
 ---
 
 
@@ -39,8 +32,6 @@ const { firePageConversion } = Astro.props as Props;
         ADS_ID,
         LABEL_CALL,
         LABEL_WHATSAPP,
-        LABEL_FORM,
-        firePageConversion,
       }}
     >
       window.dataLayer = window.dataLayer || [];
@@ -52,20 +43,6 @@ const { firePageConversion } = Astro.props as Props;
       if (GA_ID) gtag("config", GA_ID, { anonymize_ip: true });
       if (ADS_ID) gtag("config", ADS_ID);
 
-      function fireConversion(kind) {
-        if (GA_ID) {
-          gtag("event", "generate_lead", { lead_type: kind });
-        }
-        var label =
-          kind === "call" ? LABEL_CALL : kind === "whatsapp" ? LABEL_WHATSAPP : LABEL_FORM;
-        if (ADS_ID && label) {
-          gtag("event", "conversion", {
-            send_to: ADS_ID + "/" + label,
-            transport_type: "beacon",
-          });
-        }
-      }
-
       // Click-to-call y WhatsApp: la navegación es inmediata, por eso se
       // usa transport_type "beacon" para que el hit sobreviva al cambio de página.
       document.addEventListener(
@@ -73,16 +50,20 @@ const { firePageConversion } = Astro.props as Props;
         function (e) {
           var el = e.target.closest("[data-cta]");
           if (!el) return;
-          fireConversion(el.getAttribute("data-cta"));
+          var kind = el.getAttribute("data-cta");
+          if (GA_ID) {
+            gtag("event", "generate_lead", { lead_type: kind });
+          }
+          var label = kind === "call" ? LABEL_CALL : LABEL_WHATSAPP;
+          if (ADS_ID && label) {
+            gtag("event", "conversion", {
+              send_to: ADS_ID + "/" + label,
+              transport_type: "beacon",
+            });
+          }
         },
         true
       );
-
-      // Formulario: la conversión se dispara al cargar /gracias, después del
-      // redirect del servidor. Es el patrón más confiable para envíos de formulario.
-      if (firePageConversion === "form") {
-        fireConversion("form");
-      }
     </script>
   )
 }
